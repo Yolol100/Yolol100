@@ -60,7 +60,7 @@ More specialist work: [Technical SEO checks](https://github.com/Yolol100/seochec
 
 My focus is both visual and technical: accessible layouts, reliable integrations, sensible content management and clear communication. Automated checks support release decisions but do not replace real-device, client or production verification.
 
-**Recent merged source-level changes (November 2026):** [Playwright contract and patched dependencies](https://github.com/Yolol100/elementorjson/pull/86) · [Immutable Java CI action pin](https://github.com/Yolol100/seochecker/pull/61) · [Playwright rollback-runner compatibility](https://github.com/Yolol100/Checklist/pull/43). These are merged pull requests, not proof of production performance, client outcomes or complete feature testing.
+**Recent merged source-level changes (November 2026):** [Read-only responsive UX/CTA checks](https://github.com/Yolol100/Designchecker/pull/111) · [Playwright contract and patched dependencies](https://github.com/Yolol100/elementorjson/pull/86) · [Immutable Java CI action pin](https://github.com/Yolol100/seochecker/pull/61) · [Playwright rollback-runner compatibility](https://github.com/Yolol100/Checklist/pull/43). These are merged pull requests, not proof of production performance, client outcomes or complete feature testing.
 
 ## Background & contact
 
