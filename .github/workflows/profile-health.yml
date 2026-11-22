@@ -1,1 +1,97 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+name: Public profile health (read-only)
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - .github/profile-health.json
+      - .github/scripts/profile_health.py
+      - .github/scripts/profile_layout.cjs
+      - .github/tests/test_profile_health.py
+      - .github/workflows/profile-health.yml
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/profile-health.json
+      - .github/scripts/profile_health.py
+      - .github/scripts/profile_layout.cjs
+      - .github/tests/test_profile_health.py
+      - .github/workflows/profile-health.yml
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-health-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-health-checker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out read-only profile source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Syntax and deterministic tests (no external requests)
+        run: |
+          python3 -m py_compile .github/scripts/profile_health.py .github/tests/test_profile_health.py
+          python3 -m unittest discover -s .github/tests -p 'test_profile_health.py' -v
+          python3 .github/scripts/profile_health.py --no-network
+
+  public-health:
+    if: github.event_name != 'pull_request'
+    needs: test-health-checker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out read-only profile source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch canonical pin governance and validate README
+        run: |
+          curl --fail --silent --show-error --location --retry 2 \
+            --output pinned-config.json \
+            https://raw.githubusercontent.com/Yolol100/.github/main/github-admin.json
+          python3 .github/scripts/profile_audit.py README.md pinned-config.json
+      - name: Check HTTPS links, local anchors and public profile bio
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/profile_health.py
+      - name: Set up Node 24 for native Chrome DevTools checks
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: '24'
+      - name: Verify 390 px mobile and 1440 px desktop profile widths
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          elif command -v chromium >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v chromium)"
+          else
+            echo 'NOT_RUN: no Chrome/Chromium available on the runner'
+            exit 1
+          fi
+          node --check .github/scripts/profile_layout.cjs
+          node .github/scripts/profile_layout.cjs
+      - name: Summarize evidence (pass/fail/not-run)
+        if: always()
+        run: |
+          echo '## Profile health evidence' >> "$GITHUB_STEP_SUMMARY"
+          for name in profile-health-report.json profile-layout-report.json; do
+            if test -f "$name"; then
+              echo "### $name" >> "$GITHUB_STEP_SUMMARY"
+              echo '```json' >> "$GITHUB_STEP_SUMMARY"
+              cat "$name" >> "$GITHUB_STEP_SUMMARY"
+              echo '```' >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- $name: NOT_RUN or no report generated" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          echo 'Physical smartphone and human recruiter evaluation: NOT_RUN.' >> "$GITHUB_STEP_SUMMARY"
