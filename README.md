@@ -62,7 +62,7 @@ My focus is both visual and technical: accessible layouts, reliable integrations
 
 **Recent merged source-level changes (November 2026):** [Playwright contract and patched dependencies](https://github.com/Yolol100/elementorjson/pull/86) · [Immutable Java CI action pin](https://github.com/Yolol100/seochecker/pull/61) · [Playwright rollback-runner compatibility](https://github.com/Yolol100/Checklist/pull/43). These are merged pull requests, not proof of production performance, client outcomes or complete feature testing.
 
-## Contact
+## Background & contact
 
 Available for relevant **fully remote WordPress/WooCommerce roles** and selected freelance or contract collaborations.
 
