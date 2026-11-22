@@ -60,6 +60,8 @@ jobs:
             --output pinned-config.json \
             https://raw.githubusercontent.com/Yolol100/.github/main/github-admin.json
           python3 .github/scripts/profile_audit.py README.md pinned-config.json
+      - name: Use current verified CA roots for Python HTTPS
+        run: python3 -m pip install --disable-pip-version-check --no-deps certifi==2026.7.22
       - name: Check HTTPS links, local anchors and public profile bio
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
