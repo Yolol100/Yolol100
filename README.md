@@ -50,6 +50,18 @@ Prefer code over screenshots? These six code projects show my approach to WordPr
 | [Designchecker](https://github.com/Yolol100/Designchecker) | For QA and website teams: collect reproducible browser, visual, accessibility and performance checks before a release. | [TypeScript, Playwright and tests](https://github.com/Yolol100/Designchecker#quick-code-review-route) |
 | [UltraCache Pro](https://github.com/Yolol100/Ultracache-pro) | For WordPress and WooCommerce teams: optimize caching and delivery while protecting checkout, account and other dynamic flows. | [Compatibility and runtime checks](https://github.com/Yolol100/Ultracache-pro#verification) |
 
+
+### Concrete recent improvements
+
+These merged pull requests show specific code or test improvements in the selected projects—not client revenue, production deployment or full-site certifications.
+
+- **ACF Page Text Manager:** a [guard against stale import previews](https://github.com/Yolol100/ACF-Text-Manager/pull/10) now checks for newer ACF edits before applying an older import plan, reducing the risk of overwriting an editor's later changes.
+- **SooCool for WooCommerce:** [mixed-weight box-capacity regression testing](https://github.com/Yolol100/soocool-for-woocommerce/pull/20) extends isolated compatibility evidence; it does not test actual deliveries or change production plugin code.
+- **Content Sync Manager:** [safer WordPress AJAX handling](https://github.com/Yolol100/Content-Sync-Manager/pull/24) stops removing unrelated third-party callbacks; staging compatibility still needs separate validation.
+- **WordPress Block Theme Starter:** [raw ZIP filename validation](https://github.com/Yolol100/theme/pull/7) covers a Windows path-safety edge case; this is not a client-site deployment.
+- **Designchecker:** [fail-closed anti-bot detection](https://github.com/Yolol100/Designchecker/pull/110) prevents a challenge page from being reported as a successful website observation.
+- **UltraCache Pro:** [stricter early-cache Cookie header validation](https://github.com/Yolol100/Ultracache-pro/pull/18) addresses malformed-header parsing differences; no real-world performance increase is claimed.
+
 ## More projects by area
 
 More specialist work: [Technical SEO checks](https://github.com/Yolol100/seochecker) · [WordPress Connector](https://github.com/Yolol100/wordpressconnector) · [Additional public repositories](https://github.com/Yolol100?tab=repositories)
