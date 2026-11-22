@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+import ssl
 import sys
 import time
 import unicodedata
@@ -19,7 +20,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urlunsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
+
+try:
+    import certifi
+except ImportError:
+    certifi = None
+
+# Always verify server certificates. Certifi is optional for offline unit tests,
+# but pinned in the live GitHub Actions workflow to avoid stale system trust stores.
+TLS_CONTEXT = ssl.create_default_context(cafile=certifi.where() if certifi else None)
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\((https?://[^)\s]+|#[^)\s]+)\)")
 HEAD_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.MULTILINE)
@@ -64,7 +74,7 @@ def fetch_status(url: str, allowed_hosts: set[str], timeout: float = TIMEOUT_SEC
         for attempt in range(2):
             try:
                 redirect = RestrictedRedirects(allowed_hosts)
-                opener = build_opener(redirect)
+                opener = build_opener(redirect, HTTPSHandler(context=TLS_CONTEXT))
                 req = Request(clean_url, method=method, headers={"User-Agent": "Yolol100-ProfileHealth/1.0", "Accept": "*/*"})
                 with opener.open(req, timeout=timeout) as response:
                     final_url = checked_url(response.geturl(), allowed_hosts)
@@ -135,7 +145,7 @@ def check_bio(owner: str, expected: str, timeout: float = TIMEOUT_SECONDS) -> di
     if token:
         req.add_header("Authorization", f"Bearer {token}")
     try:
-        with build_opener().open(req, timeout=timeout) as response:
+        with build_opener(HTTPSHandler(context=TLS_CONTEXT)).open(req, timeout=timeout) as response:
             payload = json.load(response)
         actual = payload.get("bio")
         return {"status": "PASS" if actual == expected else "FAIL", "matches": actual == expected, "public_bio": actual}
