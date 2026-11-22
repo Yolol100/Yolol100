@@ -7,6 +7,7 @@ This module owns public HTTP reachability, local Markdown anchors and public bio
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -149,13 +150,23 @@ def run(text: str, config: dict, check_external: bool = True, check_public_bio: 
     local = validate_anchors(text)
     results = []
     if check_external:
-        for url in external:
+        # Every destination is independently checked; bounded concurrency avoids
+        # serial hangs on unreachable portfolio/CDN URLs without hiding failures.
+        def inspect(url: str) -> dict:
             try:
-                result = fetch_status(url, hosts)
+                return fetch_status(url, hosts)
             except UnsafeURL as exc:
-                result = {"status": "FAIL", "reason": "BLOCKED_DOMAIN: " + str(exc)}
-            if result["status"] != "PASS":
-                results.append({"url": url, **result})
+                return {"status": "FAIL", "reason": "BLOCKED_DOMAIN: " + str(exc)}
+            except Exception as exc:
+                return {"status": "FAIL", "reason": "UNEXPECTED_" + type(exc).__name__}
+
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            checked = list(executor.map(inspect, external))
+        results = [
+            {"url": url, **status}
+            for url, status in zip(external, checked)
+            if status["status"] != "PASS"
+        ]
         link_state = "FAIL" if results else "PASS"
     else:
         link_state = "NOT_RUN"
