@@ -1,8 +1,8 @@
-# Andrew Baeten — WordPress & WooCommerce Developer
+# Andrew Baeten — Senior WordPress & WooCommerce Developer
 
-**Web Design · Custom PHP · Elementor & Gutenberg · UX · Performance · Website QA**
+**WordPress · WooCommerce · Custom PHP · Elementor & Gutenberg · UX/UI · Website QA**
 
-I build WordPress websites and WooCommerce stores that look clear, work across devices and remain easy to manage. I also develop custom plugins, integrations and repeatable quality checks for teams maintaining multiple sites.
+I design and build responsive WordPress websites and WooCommerce stores for businesses, agencies and in-house teams. I also develop custom PHP plugins, API integrations and repeatable quality checks so websites are easier to maintain and safer to release.
 
 **10+ years in WordPress · 90+ delivered projects · 120+ websites and webshops under management**
 
@@ -12,9 +12,9 @@ Based in the Netherlands · WordPress Developer at **Webactueel** · Open to **f
 
 ## Start here
 
-- **Need a WordPress developer?** Start with the [real website and webshop case studies](https://andrewbaeten.nl/category/cases/).
-- **Reviewing my engineering skills?** Browse the [six selected code projects](#selected-engineering-work), their tests and documented limitations.
-- **Want to discuss work?** [Email me](mailto:info@andrewbaeten.nl) or use [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/).
+- **Hiring for a fully remote WordPress/WooCommerce role?** Review the [six selected engineering projects](#selected-engineering-work), their source code, tests and documented limits.
+- **Planning a website or webshop?** Explore [real client case studies](https://andrewbaeten.nl/category/cases/) covering the problem, my role and the solution.
+- **Want to collaborate?** [Email me](mailto:info@andrewbaeten.nl) or connect on [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/).
 
 ## Website & design cases
 
@@ -39,16 +39,28 @@ More examples: **[Website, webshop and plugin case studies](https://andrewbaeten
 
 ## Selected engineering work
 
-Prefer code over screenshots? These six repositories show my approach to WordPress development, integrations, frontend architecture and quality assurance.
+Prefer code over screenshots? These six code projects show my approach to WordPress development, integrations, frontend architecture and quality assurance. Their implementation and test links are evidence of the engineering work, not claims of measured client revenue or performance gains.
 
-| Project | What it solves, in plain English | Review the implementation |
+| Project | Who it helps / problem solved | Review the implementation |
 | --- | --- | --- |
-| [ACF Page Text Manager](https://github.com/Yolol100/ACF-Text-Manager) | Edit content and SEO fields in one place; review bulk CSV/XLSX changes before applying them. | [Admin workflow and validation](https://github.com/Yolol100/ACF-Text-Manager#verification) · [UI screenshots](https://andrewbaeten.nl/acf-page-text-manager/) |
-| [SooCool for WooCommerce](https://github.com/Yolol100/soocool-for-woocommerce) | Send eligible orders to a delivery provider and safely handle status updates, retries and labels. | [Webhook and runtime tests](https://github.com/Yolol100/soocool-for-woocommerce#technical-review) · [Order-flow screenshots](https://andrewbaeten.nl/socool-for-woocommerce/) |
-| [Content Sync Manager](https://github.com/Yolol100/Content-Sync-Manager) | Move or update structured WordPress content and media with validation and recovery paths. | [Tests and release checks](https://github.com/Yolol100/Content-Sync-Manager#quick-technical-review) · [Editor screenshots](https://andrewbaeten.nl/content-sync-manager/) |
-| [WordPress Block Theme Starter](https://github.com/Yolol100/theme) | Create native Gutenberg templates without making a page builder a core dependency. | [Architecture and QA](https://github.com/Yolol100/theme#what-to-review) |
-| [Designchecker](https://github.com/Yolol100/Designchecker) | Make browser, visual, accessibility and performance QA reproducible before a site release. | [TypeScript, Playwright and tests](https://github.com/Yolol100/Designchecker#quick-code-review-route) |
-| [UltraCache Pro](https://github.com/Yolol100/Ultracache-pro) | Improve WordPress caching and frontend delivery without blindly caching WooCommerce checkout and account flows. | [Compatibility and runtime checks](https://github.com/Yolol100/Ultracache-pro#verification) |
+| [ACF Page Text Manager](https://github.com/Yolol100/ACF-Text-Manager) | For WordPress editors and agencies: review page, ACF and SEO content in one place; validate bulk CSV/XLSX changes before applying them. | [Admin workflow and validation](https://github.com/Yolol100/ACF-Text-Manager#verification) · [UI screenshots](https://andrewbaeten.nl/acf-page-text-manager/) |
+| [SooCool for WooCommerce](https://github.com/Yolol100/soocool-for-woocommerce) | For WooCommerce store teams: send eligible orders to a transport provider; handle status updates, retries and labels with safeguards. | [Webhook and runtime tests](https://github.com/Yolol100/soocool-for-woocommerce#technical-review) · [Order-flow screenshots](https://andrewbaeten.nl/socool-for-woocommerce/) |
+| [Content Sync Manager](https://github.com/Yolol100/Content-Sync-Manager) | For website teams: export or update structured WordPress content and media with review, validation and recovery paths. | [Tests and release checks](https://github.com/Yolol100/Content-Sync-Manager#quick-technical-review) · [Editor screenshots](https://andrewbaeten.nl/content-sync-manager/) |
+| [WordPress Block Theme Starter](https://github.com/Yolol100/theme) | For agency developers: start new sites with native Gutenberg templates without making a page builder a core dependency. | [Architecture and QA](https://github.com/Yolol100/theme#what-to-review) |
+| [Designchecker](https://github.com/Yolol100/Designchecker) | For QA and website teams: collect reproducible browser, visual, accessibility and performance checks before a release. | [TypeScript, Playwright and tests](https://github.com/Yolol100/Designchecker#quick-code-review-route) |
+| [UltraCache Pro](https://github.com/Yolol100/Ultracache-pro) | For WordPress and WooCommerce teams: optimize caching and delivery while protecting checkout, account and other dynamic flows. | [Compatibility and runtime checks](https://github.com/Yolol100/Ultracache-pro#verification) |
+
+
+### Concrete recent improvements
+
+These merged pull requests show specific code or test improvements in the selected projects—not client revenue, production deployment or full-site certifications.
+
+- **ACF Page Text Manager:** a [guard against stale import previews](https://github.com/Yolol100/ACF-Text-Manager/pull/10) now checks for newer ACF edits before applying an older import plan, reducing the risk of overwriting an editor's later changes.
+- **SooCool for WooCommerce:** [mixed-weight box-capacity regression testing](https://github.com/Yolol100/soocool-for-woocommerce/pull/20) extends isolated compatibility evidence; it does not test actual deliveries or change production plugin code.
+- **Content Sync Manager:** [safer WordPress AJAX handling](https://github.com/Yolol100/Content-Sync-Manager/pull/24) stops removing unrelated third-party callbacks; staging compatibility still needs separate validation.
+- **WordPress Block Theme Starter:** [raw ZIP filename validation](https://github.com/Yolol100/theme/pull/7) covers a Windows path-safety edge case; this is not a client-site deployment.
+- **Designchecker:** [fail-closed anti-bot detection](https://github.com/Yolol100/Designchecker/pull/110) prevents a challenge page from being reported as a successful website observation.
+- **UltraCache Pro:** [stricter early-cache Cookie header validation](https://github.com/Yolol100/Ultracache-pro/pull/18) addresses malformed-header parsing differences; no real-world performance increase is claimed.
 
 ## More projects by area
 
@@ -56,14 +68,14 @@ More specialist work: [Technical SEO checks](https://github.com/Yolol100/seochec
 
 ## How I work
 
-**Understand the user and business problem → design the simplest maintainable solution → implement → test → hand over.**
+**Understand the audience and problem → design a maintainable solution → implement → run automated and human checks → document and hand over.**
 
 My focus is both visual and technical: accessible layouts, reliable integrations, sensible content management and clear communication. Automated checks support release decisions but do not replace real-device, client or production verification.
 
-**Recent source-level engineering evidence (November 2026):** [Elementor import and dependency QA](https://github.com/Yolol100/elementorjson/pull/86) · [SEO workflow version-pin regression tests](https://github.com/Yolol100/seochecker/pull/61) · [Playwright rollback-runner compatibility](https://github.com/Yolol100/Checklist/pull/43). These changes passed their repository checks; they are not live-client-site certifications.
+**Recent merged source-level changes (November 2026):** [Read-only responsive UX/CTA checks](https://github.com/Yolol100/Designchecker/pull/111) · [Playwright contract and patched dependencies](https://github.com/Yolol100/elementorjson/pull/86) · [Immutable Java CI action pin](https://github.com/Yolol100/seochecker/pull/61) · [Playwright rollback-runner compatibility](https://github.com/Yolol100/Checklist/pull/43). These are merged pull requests, not proof of production performance, client outcomes or complete feature testing.
 
 ## Background & contact
 
-I currently work at **Webactueel** and am interested in fully remote WordPress/WooCommerce roles and selected project collaborations.
+Available for relevant **fully remote WordPress/WooCommerce roles** and selected freelance or contract collaborations.
 
-**[See my portfolio](https://andrewbaeten.nl/)** · **[Get in touch](mailto:info@andrewbaeten.nl)** · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/)
+**[See client work](https://andrewbaeten.nl/)** · **[Get in touch](mailto:info@andrewbaeten.nl)** · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/)
