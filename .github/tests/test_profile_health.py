@@ -32,6 +32,11 @@ class ProfileHealthTests(unittest.TestCase):
         text = "# Hello\n\n## Hello\n\n[2](#hello-1)"
         self.assertEqual(validate_anchors(text)["status"], "PASS")
 
+    def test_unapproved_domains_fail_with_evidence(self):
+        result = run("# Title\n[Unsafe](https://example.net/path)", CONFIG, check_public_bio=False)
+        self.assertEqual(result["overall"], "FAIL")
+        self.assertIn("BLOCKED_DOMAIN", result["checks"]["external_links"]["issues"][0]["reason"])
+
     def test_no_network_is_not_pass(self):
         result = run("# Title\n[Link](https://github.com/Yolol100)", CONFIG, check_external=False, check_public_bio=False)
         self.assertEqual(result["overall"], "NOT_RUN")
