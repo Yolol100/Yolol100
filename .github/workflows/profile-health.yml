@@ -45,7 +45,9 @@ jobs:
           python3 .github/scripts/profile_health.py --no-network
 
   public-health:
-    if: github.event_name != 'pull_request'
+    # Run live public checks on same-repository PRs to validate runner readiness.
+    # External fork PRs remain limited to no-network deterministic tests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     needs: test-health-checker
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -63,8 +65,6 @@ jobs:
       - name: Use current verified CA roots for Python HTTPS
         run: python3 -m pip install --disable-pip-version-check --no-deps certifi==2026.7.22
       - name: Check HTTPS links, local anchors and public profile bio
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/profile_health.py
       - name: Set up Node 24 for native Chrome DevTools checks
         uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
