@@ -82,13 +82,19 @@ def fetch_status(url: str, allowed_hosts: set[str], timeout: float = TIMEOUT_SEC
                     if 200 <= status < 300:
                         return {"status": "PASS", "http": status, "method": method, "final_url": final_url}
                     errors.append(f"HTTP_{status}")
-                    if status in (429, 500, 502, 503, 504) and attempt == 0:
+                    if status == 429:
+                        return {"status": "BLOCKED", "reason": "HTTP_429_RATE_LIMIT"}
+                    if status in (500, 502, 503, 504) and attempt == 0:
                         time.sleep(1)
                         continue
                     break
             except HTTPError as exc:
                 errors.append(f"HTTP_{exc.code}")
-                if exc.code in (429, 500, 502, 503, 504) and attempt == 0:
+                # A provider rate-limit cannot prove a broken link. Do not retry
+                # or switch methods in a way that increases requests to that host.
+                if exc.code == 429:
+                    return {"status": "BLOCKED", "reason": "HTTP_429_RATE_LIMIT"}
+                if exc.code in (500, 502, 503, 504) and attempt == 0:
                     time.sleep(1)
                     continue
                 if method == "HEAD" and exc.code in (403, 405):
@@ -177,12 +183,12 @@ def run(text: str, config: dict, check_external: bool = True, check_public_bio: 
             for url, status in zip(external, checked)
             if status["status"] != "PASS"
         ]
-        link_state = "FAIL" if results else "PASS"
+        link_state = "FAIL" if any(item["status"] == "FAIL" for item in results) else "BLOCKED" if results else "PASS"
     else:
         link_state = "NOT_RUN"
     bio = check_bio(config["owner"], config["expected_bio"]) if check_public_bio else {"status": "NOT_RUN"}
     states = [local["status"], link_state, bio["status"]]
-    overall = "FAIL" if "FAIL" in states else "NOT_RUN" if "NOT_RUN" in states else "PASS"
+    overall = next((status for status in ("FAIL", "BLOCKED", "NOT_RUN") if status in states), "PASS")
     return {
         "schema_version": 1,
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -214,8 +220,10 @@ def main(argv=None) -> int:
     summary = result["checks"]
     print(f"{result['overall']}: anchors={summary['local_anchors']['status']}, links={summary['external_links']['status']} ({summary['external_links']['checked']} checked), bio={summary['public_bio']['status']}")
     for problem in summary["external_links"]["issues"]:
-        print("FAIL link:", problem["url"], problem.get("reason"))
-    return 0 if result["overall"] in ("PASS", "NOT_RUN") else 1
+        print(problem["status"] + " link:", problem["url"], problem.get("reason"))
+    # Offline --no-network validates local anchors only; an incomplete live
+    # run must fail closed even when it has no explicit FAIL status.
+    return 0 if result["overall"] == "PASS" or (args.no_network and result["overall"] == "NOT_RUN") else 1
 
 
 if __name__ == "__main__":
