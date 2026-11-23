@@ -2,11 +2,12 @@
 
 import sys
 import unittest
+from urllib.error import HTTPError
 from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from profile_health import UnsafeURL, checked_url, extract_links, run, slugify, validate_anchors
+from profile_health import UnsafeURL, checked_url, extract_links, fetch_status, run, slugify, validate_anchors
 
 
 CONFIG = {"owner": "Yolol100", "expected_bio": "expected", "allowed_hosts": ["github.com", "andrewbaeten.nl"]}
@@ -66,6 +67,26 @@ class ProfileHealthTests(unittest.TestCase):
         result = run("# Title\n[Link](https://github.com/Yolol100)", CONFIG)
         self.assertEqual(result["overall"], "PASS")
         self.assertEqual(result["checks"]["external_links"]["checked"], 1)
+
+    @patch("profile_health.time.sleep")
+    @patch("profile_health.build_opener")
+    def test_http_429_stops_immediately_without_get_fallback(self, opener, sleep):
+        url = "https://www.linkedin.com/in/example/"
+        opener.return_value.open.side_effect = HTTPError(url, 429, "rate-limited", {}, None)
+        result = fetch_status(url, {"www.linkedin.com"})
+        self.assertEqual(result, {"status": "BLOCKED", "reason": "HTTP_429_RATE_LIMIT"})
+        self.assertEqual(opener.return_value.open.call_count, 1)
+        sleep.assert_not_called()
+
+    @patch("profile_health.check_bio")
+    @patch("profile_health.fetch_status")
+    def test_blocked_link_prevents_pass_without_false_broken_link(self, fake_http, fake_bio):
+        fake_http.return_value = {"status": "BLOCKED", "reason": "HTTP_429_RATE_LIMIT"}
+        fake_bio.return_value = {"status": "PASS"}
+        result = run("# Title\n[Link](https://github.com/Yolol100)", CONFIG)
+        self.assertEqual(result["overall"], "BLOCKED")
+        self.assertEqual(result["checks"]["external_links"]["status"], "BLOCKED")
+        self.assertEqual(result["checks"]["external_links"]["issues"][0]["reason"], "HTTP_429_RATE_LIMIT")
 
     def test_slugify(self):
         self.assertEqual(slugify("WordPress & WooCommerce — Developer!"), "wordpress-woocommerce-developer")
