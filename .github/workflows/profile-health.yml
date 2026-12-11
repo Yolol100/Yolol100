@@ -63,7 +63,9 @@ jobs:
             https://raw.githubusercontent.com/Yolol100/.github/main/github-admin.json
           python3 .github/scripts/profile_audit.py README.md pinned-config.json
       - name: Use current verified CA roots for Python HTTPS
-        run: python3 -m pip install --disable-pip-version-check --no-deps certifi==2026.7.22
+        run: |
+          printf '%s\n' 'certifi==2026.11.20 --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f' > "$RUNNER_TEMP/profile-ca-requirements.txt"
+          python3 -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/profile-ca-requirements.txt"
       - name: Check HTTPS links, local anchors and public profile bio
         run: python3 .github/scripts/profile_health.py
       - name: Set up Node 24 for native Chrome DevTools checks
