@@ -1,20 +1,48 @@
-# Andrew Baeten — Senior WordPress & WooCommerce Developer
+# Andrew Baeten
 
-**WordPress · WooCommerce · Custom PHP · Elementor & Gutenberg · UX/UI · Website QA**
+**Senior WordPress & AI Web Developer · WooCommerce · Web Automation**
 
-I design and build responsive WordPress websites and WooCommerce stores for businesses, agencies and in-house teams. I also develop custom PHP plugins, API integrations and repeatable quality checks so websites are easier to maintain and safer to release.
+I build and maintain business websites, e-commerce platforms and the engineering tools that support them. My work connects frontend design, custom WordPress development, API integrations and AI-assisted automation — with a focus on maintainability, reliable releases and measurable technical quality.
 
 **10+ years in WordPress · 90+ delivered projects · 120+ websites and webshops under management**
 
-Based in the Netherlands · WordPress Developer at **Webactueel** · Open to **fully remote WordPress roles** and selected freelance/contract projects.
+WordPress Developer at **Webactueel** · Open to fully remote roles, agency collaborations and selected freelance projects.
 
-**[View real website case studies](https://andrewbaeten.nl/category/cases/)** · **[GitHub portfolio](#selected-engineering-work)** · **[Email me](mailto:info@andrewbaeten.nl)** · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/)
+[Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [Engineering projects](#selected-engineering-work) · [AI & automation](#ai--automation-engineering) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/) · [Contact](mailto:info@andrewbaeten.nl)
 
-## Start here
+## Engineering expertise
 
-- **Hiring for a fully remote WordPress/WooCommerce role?** Review the [six selected engineering projects](#selected-engineering-work), their source code, tests and documented limits.
-- **Planning a website or webshop?** Explore [real client case studies](https://andrewbaeten.nl/category/cases/) covering the problem, my role and the solution.
-- **Want to collaborate?** [Email me](mailto:info@andrewbaeten.nl) or connect on [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/).
+| Discipline | What I deliver |
+| --- | --- |
+| WordPress & WooCommerce | Custom PHP plugins and themes, ACF, native Gutenberg, Elementor, content workflows, checkout and order integrations. |
+| Frontend & UX | Responsive, accessible interfaces, reusable components, content architecture and visual quality assurance. |
+| APIs & integrations | REST APIs, webhooks, authenticated connectors, structured imports/exports and reliable data exchange. |
+| AI & automation | Model Context Protocol (MCP), tool integration, workflow orchestration, scoped authorization and verification of automated changes. |
+| Infrastructure & delivery | GitHub Actions, Python, TypeScript, Node.js, Linux-based tooling, staging-first changes, backups and rollback. |
+| Quality engineering | Playwright, regression tests, accessibility and performance diagnostics, compatibility checks and documented limitations. |
+
+## Selected engineering work
+
+These public repositories are inspectable examples of my engineering approach. Follow their implementation and verification links for code, tests and current project scope.
+
+| Project | Who it helps / problem solved | Review the implementation |
+| --- | --- | --- |
+| [ACF Page Text Manager](https://github.com/Yolol100/ACF-Text-Manager) | For WordPress editors and agencies: review page, ACF and SEO content in one place; validate bulk CSV/XLSX changes before applying them. | [Admin workflow and validation](https://github.com/Yolol100/ACF-Text-Manager#verification) · [UI screenshots](https://andrewbaeten.nl/acf-page-text-manager/) |
+| [SooCool for WooCommerce](https://github.com/Yolol100/soocool-for-woocommerce) | For WooCommerce store teams: send eligible orders to a transport provider; handle status updates, retries and labels with safeguards. | [Webhook and runtime tests](https://github.com/Yolol100/soocool-for-woocommerce#technical-review) · [Order-flow screenshots](https://andrewbaeten.nl/socool-for-woocommerce/) |
+| [Content Sync Manager](https://github.com/Yolol100/Content-Sync-Manager) | For website teams: export or update structured WordPress content and media with review, validation and recovery paths. | [Tests and release checks](https://github.com/Yolol100/Content-Sync-Manager#quick-technical-review) · [Editor screenshots](https://andrewbaeten.nl/content-sync-manager/) |
+| [WordPress Block Theme Starter](https://github.com/Yolol100/theme) | For agency developers: start new sites with native Gutenberg templates without making a page builder a core dependency. | [Architecture and QA](https://github.com/Yolol100/theme#what-to-review) |
+| [Designchecker](https://github.com/Yolol100/Designchecker) | For QA and website teams: collect reproducible browser, visual, accessibility and performance checks before a release. | [TypeScript, Playwright and tests](https://github.com/Yolol100/Designchecker#quick-code-review-route) |
+| [UltraCache Pro](https://github.com/Yolol100/Ultracache-pro) | For WordPress and WooCommerce teams: optimize caching and delivery while protecting checkout, account and other dynamic flows. | [Compatibility and runtime checks](https://github.com/Yolol100/Ultracache-pro#verification) |
+
+## AI & automation engineering
+
+| Project | Engineering focus | Status |
+| --- | --- | --- |
+| [WordPress Connector](https://github.com/Yolol100/wordpressconnector) | Capability-gated WordPress automation through REST/MCP, authenticated operations, replay protection and readback. | Active supporting project; releases and deployment status are documented separately. |
+| [GitHub Orchestrator](https://github.com/Yolol100/Orchestrator) | Python and GitHub Actions coordination across specialist repositories; immutable requests, scoped GitHub App tokens and dependency receipts. | Controlled automation transport; not autonomous deployment. |
+| [Hostinger Deploy Bridge](https://github.com/Yolol100/HostingerDeployBridge) | Staging-only release tooling with change plans, backups, SHA-256 verification and rollback. | Original Python bridge and separately scoped Manager Plus candidate. |
+| [MarketingEngine](https://github.com/Yolol100/MarketingEngine) | MCP gateway integrating licensed upstream Google marketing tools with explicit read-tool allowlists. | Local development; live provider access requires separate authorization and acceptance. |
+| [BrowserEngine](https://github.com/Yolol100/BrowserEngine) | Isolated Playwright/Chromium development and compatibility checks. | Experimental; not a production remote browser service. |
 
 ## Website & design cases
 
@@ -31,25 +59,14 @@ More examples: **[Website, webshop and plugin case studies](https://andrewbaeten
 
 **Related code-based design examples (not the client websites shown above):** [Gutenberg block theme](https://github.com/Yolol100/theme/tree/main/theme/webactueel-starter) · [Browser and visual QA](https://github.com/Yolol100/Designchecker/tree/main/src) · [WordPress content editor](https://github.com/Yolol100/ACF-Text-Manager#workflow-at-a-glance).
 
-## What I bring to a project
+## How I approach delivery
 
-- **Websites people can use:** responsive WordPress builds, clear information structure, accessible interfaces and maintainable content editing.
-- **WooCommerce and custom PHP:** product and order workflows, APIs, webhooks, ACF, Gutenberg, Elementor and custom plugins.
-- **Safer releases:** reproducible tests, GitHub Actions, Playwright, accessibility checks, performance diagnostics and rollback-aware changes.
+Understand the user and business problem → design a maintainable solution → implement → validate with automated and human checks → document and hand over.
 
-## Selected engineering work
+For high-impact changes, I favor explicit authorization, preview, scoped access, staging validation, readback and recovery paths. Automated checks are evidence of the behavior they cover; they do not replace real-device, client or production acceptance.
 
-Prefer code over screenshots? These six code projects show my approach to WordPress development, integrations, frontend architecture and quality assurance. Their implementation and test links are evidence of the engineering work, not claims of measured client revenue or performance gains.
-
-| Project | Who it helps / problem solved | Review the implementation |
-| --- | --- | --- |
-| [ACF Page Text Manager](https://github.com/Yolol100/ACF-Text-Manager) | For WordPress editors and agencies: review page, ACF and SEO content in one place; validate bulk CSV/XLSX changes before applying them. | [Admin workflow and validation](https://github.com/Yolol100/ACF-Text-Manager#verification) · [UI screenshots](https://andrewbaeten.nl/acf-page-text-manager/) |
-| [SooCool for WooCommerce](https://github.com/Yolol100/soocool-for-woocommerce) | For WooCommerce store teams: send eligible orders to a transport provider; handle status updates, retries and labels with safeguards. | [Webhook and runtime tests](https://github.com/Yolol100/soocool-for-woocommerce#technical-review) · [Order-flow screenshots](https://andrewbaeten.nl/socool-for-woocommerce/) |
-| [Content Sync Manager](https://github.com/Yolol100/Content-Sync-Manager) | For website teams: export or update structured WordPress content and media with review, validation and recovery paths. | [Tests and release checks](https://github.com/Yolol100/Content-Sync-Manager#quick-technical-review) · [Editor screenshots](https://andrewbaeten.nl/content-sync-manager/) |
-| [WordPress Block Theme Starter](https://github.com/Yolol100/theme) | For agency developers: start new sites with native Gutenberg templates without making a page builder a core dependency. | [Architecture and QA](https://github.com/Yolol100/theme#what-to-review) |
-| [Designchecker](https://github.com/Yolol100/Designchecker) | For QA and website teams: collect reproducible browser, visual, accessibility and performance checks before a release. | [TypeScript, Playwright and tests](https://github.com/Yolol100/Designchecker#quick-code-review-route) |
-| [UltraCache Pro](https://github.com/Yolol100/Ultracache-pro) | For WordPress and WooCommerce teams: optimize caching and delivery while protecting checkout, account and other dynamic flows. | [Compatibility and runtime checks](https://github.com/Yolol100/Ultracache-pro#verification) |
-
+<details>
+<summary>Recent inspectable engineering improvements</summary>
 
 ### Concrete recent improvements
 
@@ -62,20 +79,16 @@ These merged pull requests show specific code or test improvements in the select
 - **Designchecker:** [fail-closed anti-bot detection](https://github.com/Yolol100/Designchecker/pull/110) prevents a challenge page from being reported as a successful website observation.
 - **UltraCache Pro:** [stricter early-cache Cookie header validation](https://github.com/Yolol100/Ultracache-pro/pull/18) addresses malformed-header parsing differences; no real-world performance increase is claimed.
 
-## More projects by area
+**Additional merged source-level changes (November 2026):** [Responsive UX/CTA checks](https://github.com/Yolol100/Designchecker/pull/111) · [Playwright contract and patched dependencies](https://github.com/Yolol100/elementorjson/pull/86) · [Immutable Java CI action pin](https://github.com/Yolol100/seochecker/pull/61) · [Playwright rollback-runner compatibility](https://github.com/Yolol100/Checklist/pull/43).
 
-More specialist work: [Technical SEO checks](https://github.com/Yolol100/seochecker) · [WordPress Connector](https://github.com/Yolol100/wordpressconnector) · [Additional public repositories](https://github.com/Yolol100?tab=repositories)
+</details>
 
-## How I work
+## More work & contact
 
-**Understand the audience and problem → design a maintainable solution → implement → run automated and human checks → document and hand over.**
+[Technical SEO tooling](https://github.com/Yolol100/seochecker) · [All public repositories](https://github.com/Yolol100?tab=repositories) · [Website and webshop case studies](https://andrewbaeten.nl/category/cases/)
 
-My focus is both visual and technical: accessible layouts, reliable integrations, sensible content management and clear communication. Automated checks support release decisions but do not replace real-device, client or production verification.
+Available for WordPress/WooCommerce, frontend, web integration and AI-assisted automation projects where practical engineering and clear communication matter.
 
-**Recent merged source-level changes (November 2026):** [Read-only responsive UX/CTA checks](https://github.com/Yolol100/Designchecker/pull/111) · [Playwright contract and patched dependencies](https://github.com/Yolol100/elementorjson/pull/86) · [Immutable Java CI action pin](https://github.com/Yolol100/seochecker/pull/61) · [Playwright rollback-runner compatibility](https://github.com/Yolol100/Checklist/pull/43). These are merged pull requests, not proof of production performance, client outcomes or complete feature testing.
+**[View portfolio](https://andrewbaeten.nl/) · [Email Andrew](mailto:info@andrewbaeten.nl) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/)**
 
-## Background & contact
-
-Available for relevant **fully remote WordPress/WooCommerce roles** and selected freelance or contract collaborations.
-
-**[See client work](https://andrewbaeten.nl/)** · **[Get in touch](mailto:info@andrewbaeten.nl)** · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/)
+*Portfolio cases, source code, tests and candidate projects are distinguished throughout. No unverified client outcome, production deployment or performance gain is implied.*
