@@ -102,7 +102,7 @@ async function main() {
       const actualPins = observation?.pins || [];
       const good = Boolean(observation && !observation.hasChallenge && observation.url === `https://github.com/${cfg.owner}` &&
         observation.innerWidth === width && observation.documentWidth <= width &&
-        observation.headline === `Andrew Baeten — Senior WordPress & WooCommerce Developer` && observation.bioVisible &&
+        observation.headline === `Andrew Baeten` && observation.bioVisible &&
         actualPins.length === 6 && actualPins.every(Boolean) &&
         expectedPins.every(name => actualPins.includes(name)));
       checks.push({ viewport: label, status: good ? 'PASS' : 'FAIL', observation });

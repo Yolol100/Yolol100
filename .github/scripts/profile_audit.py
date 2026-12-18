@@ -11,12 +11,12 @@ from pathlib import Path
 
 EXPECTED_OWNER = "Yolol100"
 EXPECTED_SECTIONS = (
-    "Start here",
-    "Website & design cases",
+    "Engineering expertise",
     "Selected engineering work",
-    "More projects by area",
-    "How I work",
-    "Background & contact",
+    "AI & automation engineering",
+    "Website & design cases",
+    "How I approach delivery",
+    "More work & contact",
 )
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 FEATURED_RE = re.compile(
@@ -40,8 +40,8 @@ def section_text(readme, title):
 
 def audit_profile(readme, config):
     errors = []
-    if not readme.startswith("# ") or "WordPress" not in readme.splitlines()[0]:
-        errors.append("The profile needs a clear WordPress headline")
+    if not readme.startswith("# ") or readme.splitlines()[0] != "# Andrew Baeten":
+        errors.append("The profile headline must be exactly: Andrew Baeten")
 
     headings = re.findall(r"^## (.+?)\s*$", readme, re.MULTILINE)
     if len(headings) != len(set(headings)):

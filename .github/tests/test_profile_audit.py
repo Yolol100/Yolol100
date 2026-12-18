@@ -24,22 +24,21 @@ def sample():
         for name in PINS
     )
     readme = (
-        "# WordPress Developer & Web Designer\n\n"
-        "[Portfolio](#selected-engineering-work) · "
+        "# Andrew Baeten\n\n"
+        "[GitHub portfolio](#selected-engineering-work) · "
         "[LinkedIn](https://www.linkedin.com/in/example/) · "
         "[Email](mailto:info@example.com)\n\n"
-        "## Start here\n\nStart with the portfolio.\n\n"
+        "## Engineering expertise\n\nWordPress and automation.\n\n"
+        "## Selected engineering work\n\n"
+        "| Project | Description |\n| --- | --- |\n"
+        + rows
+        + "\n\n## AI & automation engineering\n\nEngineering examples.\n\n"
         "## Website & design cases\n\n"
         "[Block theme](https://github.com/Yolol100/theme/tree/main/theme/webactueel-starter) · "
         "[Design QA](https://github.com/Yolol100/Designchecker/tree/main/src) · "
         "[ACF editor](https://github.com/Yolol100/ACF-Text-Manager#workflow-at-a-glance)\n\n"
-        "## Selected engineering work\n\n"
-        "| Project | Description |\n| --- | --- |\n"
-        + rows
-        + "\n\n## More projects by area\n\n"
-        "[SEO Checker](https://github.com/Yolol100/seochecker)\n\n"
-        "## How I work\n\nWith tests.\n\n"
-        "## Background & contact\n\nWordPress developer.\n"
+        "## How I approach delivery\n\nWith tests.\n\n"
+        "## More work & contact\n\nWordPress developer.\n"
     )
     config = {
         "owner": "Yolol100",
@@ -60,11 +59,11 @@ class ProfileAuditTests(unittest.TestCase):
 
     def test_missing_headline(self):
         a, c = sample()
-        self.assert_rejected(a.replace("# WordPress Developer", "# Developer"), c)
+        self.assert_rejected(a.replace("# Andrew Baeten", "# Different Person"), c)
 
     def test_missing_portfolio(self):
         a, c = sample()
-        self.assert_rejected(a.replace("[Portfolio](#selected-engineering-work)", "[Portfolio](https://example.com)"), c)
+        self.assert_rejected(a.replace("[GitHub portfolio](#selected-engineering-work)", "[GitHub portfolio](https://example.com)"), c)
 
     def test_missing_linkedin(self):
         a, c = sample()
@@ -94,11 +93,11 @@ class ProfileAuditTests(unittest.TestCase):
 
     def test_missing_section(self):
         a, c = sample()
-        self.assert_rejected(a.replace("## How I work", "## My other work"), c)
+        self.assert_rejected(a.replace("## How I approach delivery", "## My other work"), c)
 
     def test_duplicate_section(self):
         a, c = sample()
-        self.assert_rejected(a + "\n## How I work\n\nDuplicated.\n", c)
+        self.assert_rejected(a + "\n## How I approach delivery\n\nDuplicated.\n", c)
 
     def test_reordered_pins(self):
         a, c = sample()
@@ -156,6 +155,29 @@ class ProfileAuditTests(unittest.TestCase):
     def test_secret_marker(self):
         a, c = sample()
         self.assert_rejected(a + "\n-----BEGIN OPENSSH PRIVATE KEY-----\n", c)
+
+    def test_wrong_headline_exact_match(self):
+        a, c = sample()
+        self.assert_rejected(a.replace("# Andrew Baeten", "# Andrew Baeten — WordPress"), c)
+
+    def test_each_expected_section_required(self):
+        a, c = sample()
+        for heading in ("Engineering expertise", "Selected engineering work", "AI & automation engineering", "Website & design cases", "How I approach delivery", "More work & contact"):
+            with self.subTest(heading=heading):
+                self.assert_rejected(a.replace("## " + heading, "## Renamed section"), c)
+
+    def test_two_approved_extra_repositories(self):
+        a, c = sample()
+        a += "\n[Hosting](https://github.com/Yolol100/HostingerDeployBridge) · [Marketing](https://github.com/Yolol100/MarketingEngine)\n"
+        c["repositories"] += [{"name": "HostingerDeployBridge"}, {"name": "MarketingEngine"}]
+        self.assertEqual(audit_profile(a, c), [])
+        c["repositories"].pop()
+        self.assert_rejected(a, c)
+
+    def test_layout_headline_contract(self):
+        layout = (Path(__file__).resolve().parents[1] / "scripts" / "profile_layout.cjs").read_text(encoding="utf-8")
+        self.assertIn("observation.headline === `Andrew Baeten`", layout)
+        self.assertNotIn("observation.headline === `Andrew Baeten — Senior WordPress & WooCommerce Developer`", layout)
 
 
 if __name__ == "__main__":
