@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from profile_health import UnsafeURL, checked_url, extract_links, fetch_status, run, slugify, validate_anchors
+from profile_health import UnsafeURL, check_bio, checked_url, extract_links, fetch_status, run, slugify, validate_anchors
 
 
 CONFIG = {"owner": "Yolol100", "expected_bio": "expected", "allowed_hosts": ["github.com", "andrewbaeten.nl"]}
@@ -87,6 +87,13 @@ class ProfileHealthTests(unittest.TestCase):
         self.assertEqual(result["overall"], "BLOCKED")
         self.assertEqual(result["checks"]["external_links"]["status"], "BLOCKED")
         self.assertEqual(result["checks"]["external_links"]["issues"][0]["reason"], "HTTP_429_RATE_LIMIT")
+
+    @patch("profile_health.build_opener")
+    def test_bio_http_error_preserves_status_code(self, opener):
+        url = "https://api.github.com/users/Yolol100"
+        opener.return_value.open.side_effect = HTTPError(url, 403, "Forbidden", {}, None)
+        result = check_bio("Yolol100", "expected")
+        self.assertEqual(result, {"status": "FAIL", "reason": "HTTPError_403"})
 
     def test_slugify(self):
         self.assertEqual(slugify("WordPress & WooCommerce — Developer!"), "wordpress-woocommerce-developer")

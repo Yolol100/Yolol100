@@ -68,6 +68,8 @@ jobs:
           python3 -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/profile-ca-requirements.txt"
       - name: Check HTTPS links, local anchors and public profile bio
         run: python3 .github/scripts/profile_health.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Set up Node 24 for native Chrome DevTools checks
         if: ${{ success() || failure() }}
         uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
