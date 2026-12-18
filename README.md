@@ -8,7 +8,7 @@ I build and maintain business websites, e-commerce platforms and the engineering
 
 WordPress Developer at **Webactueel** · Open to fully remote roles, agency collaborations and selected freelance projects.
 
-[Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [Engineering projects](#selected-engineering-work) · [AI & automation](#ai--automation-engineering) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/) · [Contact](mailto:info@andrewbaeten.nl)
+[Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [Engineering projects](#selected-engineering-work) · [AI & automation](#ai-automation-engineering) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/) · [Contact](mailto:info@andrewbaeten.nl)
 
 ## Engineering expertise
 
