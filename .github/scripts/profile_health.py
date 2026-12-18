@@ -155,7 +155,9 @@ def check_bio(owner: str, expected: str, timeout: float = TIMEOUT_SECONDS) -> di
             payload = json.load(response)
         actual = payload.get("bio")
         return {"status": "PASS" if actual == expected else "FAIL", "matches": actual == expected, "public_bio": actual}
-    except (HTTPError, URLError, OSError, ValueError) as exc:
+    except HTTPError as exc:
+        return {"status": "FAIL", "reason": f"HTTPError_{exc.code}"}
+    except (URLError, OSError, ValueError) as exc:
         return {"status": "FAIL", "reason": type(exc).__name__}
 
 
