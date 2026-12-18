@@ -19,26 +19,26 @@ PINS = [
 
 
 def sample():
-    rows = "\\n".join(
+    rows = "\n".join(
         f"| [{name}](https://github.com/Yolol100/{name}) | Example project |"
         for name in PINS
     )
     readme = (
-        "# Andrew Baeten\\n\\n"
+        "# Andrew Baeten\n\n"
         "[GitHub portfolio](#selected-engineering-work) · "
         "[LinkedIn](https://www.linkedin.com/in/example/) · "
-        "[Email](mailto:info@example.com)\\n\\n"
-        "## Engineering expertise\\n\\nWordPress and automation.\\n\\n"
-        "## Selected engineering work\\n\\n"
-        "| Project | Description |\\n| --- | --- |\\n"
+        "[Email](mailto:info@example.com)\n\n"
+        "## Engineering expertise\n\nWordPress and automation.\n\n"
+        "## Selected engineering work\n\n"
+        "| Project | Description |\n| --- | --- |\n"
         + rows
-        + "\\n\\n## AI & automation engineering\\n\\nEngineering examples.\\n\\n"
-        "## Website & design cases\\n\\n"
+        + "\n\n## AI & automation engineering\n\nEngineering examples.\n\n"
+        "## Website & design cases\n\n"
         "[Block theme](https://github.com/Yolol100/theme/tree/main/theme/webactueel-starter) · "
         "[Design QA](https://github.com/Yolol100/Designchecker/tree/main/src) · "
-        "[ACF editor](https://github.com/Yolol100/ACF-Text-Manager#workflow-at-a-glance)\\n\\n"
-        "## How I approach delivery\\n\\nWith tests.\\n\\n"
-        "## More work & contact\\n\\nWordPress developer.\\n"
+        "[ACF editor](https://github.com/Yolol100/ACF-Text-Manager#workflow-at-a-glance)\n\n"
+        "## How I approach delivery\n\nWith tests.\n\n"
+        "## More work & contact\n\nWordPress developer.\n"
     )
     config = {
         "owner": "Yolol100",
@@ -168,7 +168,7 @@ class ProfileAuditTests(unittest.TestCase):
 
     def test_two_approved_extra_repositories(self):
         a, c = sample()
-        a += "\\n[Hosting](https://github.com/Yolol100/HostingerDeployBridge) · [Marketing](https://github.com/Yolol100/MarketingEngine)\\n"
+        a += "\n[Hosting](https://github.com/Yolol100/HostingerDeployBridge) · [Marketing](https://github.com/Yolol100/MarketingEngine)\n"
         c["repositories"] += [{"name": "HostingerDeployBridge"}, {"name": "MarketingEngine"}]
         self.assertEqual(audit_profile(a, c), [])
         c["repositories"].pop()
