@@ -9,7 +9,7 @@ I build and maintain business websites, e-commerce platforms and the engineering
 
 Open to fully remote roles, agency collaborations and selected freelance projects.
 
-[Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [GitHub portfolio](#selected-engineering-work) · [AI & automation](#ai-automation-engineering) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten/) · [Contact](mailto:info@andrewbaeten.nl)
+[Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [GitHub portfolio](#selected-engineering-work) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten/) · [Contact](mailto:info@andrewbaeten.nl)
 
 ## Engineering expertise
 
