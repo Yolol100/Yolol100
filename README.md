@@ -10,7 +10,7 @@ I build and maintain business websites, e-commerce platforms and the engineering
 
 WordPress Developer at **Webactueel** · Open to fully remote roles, agency collaborations and selected freelance projects.
 
-[Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [GitHub portfolio](#selected-engineering-work) · [AI & automation](#ai-automation-engineering) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/) · [Contact](mailto:info@andrewbaeten.nl)
+[Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [GitHub portfolio](#selected-engineering-work) · [AI & automation](#ai-automation-engineering) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten/) · [Contact](mailto:info@andrewbaeten.nl)
 
 ## Engineering expertise
 
@@ -91,6 +91,6 @@ These merged pull requests show specific code or test improvements in the select
 
 Available for WordPress/WooCommerce, frontend, web integration and AI-assisted automation projects where practical engineering and clear communication matter.
 
-**[View portfolio](https://andrewbaeten.nl/) · [Email Andrew](mailto:info@andrewbaeten.nl) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten-305a1478/)**
+**[View portfolio](https://andrewbaeten.nl/) · [Email Andrew](mailto:info@andrewbaeten.nl) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten/)**
 
 *Portfolio cases, source code, tests and candidate projects are distinguished throughout. No unverified client outcome, production deployment or performance gain is implied.*
