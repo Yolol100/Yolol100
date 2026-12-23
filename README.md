@@ -56,8 +56,6 @@ Real websites are the fastest way to evaluate my design, responsive layout and c
 
 More examples: **[Website, webshop and plugin case studies](https://andrewbaeten.nl/category/cases/)**, including mobile layouts and project explanations.
 
-*These are portfolio case studies, not proof of conversion increases or performance metrics. Individual cases identify my role and any Webactueel collaboration; code repositories below are separate inspectable engineering examples.*
-
 **Related code-based design examples (not the client websites shown above):** [Gutenberg block theme](https://github.com/Yolol100/theme/tree/main/theme/webactueel-starter) · [Browser and visual QA](https://github.com/Yolol100/Designchecker/tree/main/src) · [WordPress content editor](https://github.com/Yolol100/ACF-Text-Manager#workflow-at-a-glance).
 
 ## How I approach delivery
