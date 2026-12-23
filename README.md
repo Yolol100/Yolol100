@@ -88,6 +88,4 @@ These merged pull requests show specific code or test improvements in the select
 
 Available for WordPress/WooCommerce, frontend, web integration and AI-assisted automation projects where practical engineering and clear communication matter.
 
-**[View portfolio](https://andrewbaeten.nl/) · [Email Andrew](mailto:info@andrewbaeten.nl) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten/)**
-
-*Portfolio cases, source code, tests and candidate projects are distinguished throughout. No unverified client outcome, production deployment or performance gain is implied.*
+[Email Andrew](mailto:info@andrewbaeten.nl)
