@@ -7,8 +7,7 @@ I build and maintain business websites, e-commerce platforms and the engineering
 **10+ years in WordPress · 90+ delivered projects · 120+ websites and webshops under management**
 **Currently building:** [WordPress Connector](https://github.com/Yolol100/wordpressconnector) — capability-gated WordPress automation via REST/MCP, with readback and rollback.
 
-
-WordPress Developer at **Webactueel** · Open to fully remote roles, agency collaborations and selected freelance projects.
+Open to fully remote roles, agency collaborations and selected freelance projects.
 
 [Portfolio & client cases](https://andrewbaeten.nl/category/cases/) · [GitHub portfolio](#selected-engineering-work) · [AI & automation](#ai-automation-engineering) · [LinkedIn](https://www.linkedin.com/in/andrew-baeten/) · [Contact](mailto:info@andrewbaeten.nl)
 
