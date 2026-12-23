@@ -5,6 +5,8 @@
 I build and maintain business websites, e-commerce platforms and the engineering tools that support them. My work connects frontend design, custom WordPress development, API integrations and AI-assisted automation — with a focus on maintainability, reliable releases and measurable technical quality.
 
 **10+ years in WordPress · 90+ delivered projects · 120+ websites and webshops under management**
+**Currently building:** [WordPress Connector](https://github.com/Yolol100/wordpressconnector) — capability-gated WordPress automation via REST/MCP, with readback and rollback.
+
 
 WordPress Developer at **Webactueel** · Open to fully remote roles, agency collaborations and selected freelance projects.
 
