@@ -108,7 +108,7 @@ async function main() {
         exactUrl: observation?.url === `https://github.com/${cfg.owner}`,
         viewportWidth: observation?.innerWidth === width,
         noOverflow: observation?.documentWidth <= width,
-        exactHeadline: observation?.headline === 'Andrew Baeten',
+        exactHeadline: Boolean(observation && observation.headline === `Andrew Baeten`),
         bioVisible: Boolean(observation?.bioVisible),
         sixValidPins: actualPins.length === 6 && actualPins.every(Boolean),
         expectedPinsPresent: expectedPins.every(name => actualPins.includes(name)),
