@@ -28,18 +28,24 @@ These public repositories are inspectable examples of my engineering approach. F
 
 | Project | Who it helps / problem solved | Review the implementation |
 | --- | --- | --- |
-| [ACF Page Text Manager](https://github.com/Yolol100/ACF-Text-Manager) | For WordPress editors and agencies: review page, ACF and SEO content in one place; validate bulk CSV/XLSX changes before applying them. | [Admin workflow and validation](https://github.com/Yolol100/ACF-Text-Manager#verification) · [UI screenshots](https://andrewbaeten.nl/acf-page-text-manager/) |
-| [SooCool for WooCommerce](https://github.com/Yolol100/soocool-for-woocommerce) | For WooCommerce store teams: send eligible orders to a transport provider; handle status updates, retries and labels with safeguards. | [Webhook and runtime tests](https://github.com/Yolol100/soocool-for-woocommerce#technical-review) · [Order-flow screenshots](https://andrewbaeten.nl/socool-for-woocommerce/) |
+| [WordPress Connector](https://github.com/Yolol100/wordpressconnector) | Capability-gated WordPress automation through REST/MCP, authenticated operations, replay protection and readback. | Active project; releases and deployment status are documented separately. |
 | [Content Sync Manager](https://github.com/Yolol100/Content-Sync-Manager) | For website teams: export or update structured WordPress content and media with review, validation and recovery paths. | [Tests and release checks](https://github.com/Yolol100/Content-Sync-Manager#quick-technical-review) · [Editor screenshots](https://andrewbaeten.nl/content-sync-manager/) |
-| [WordPress Block Theme Starter](https://github.com/Yolol100/theme) | For agency developers: start new sites with native Gutenberg templates without making a page builder a core dependency. | [Architecture and QA](https://github.com/Yolol100/theme#what-to-review) |
+| [SooCool for WooCommerce](https://github.com/Yolol100/soocool-for-woocommerce) | For WooCommerce store teams: send eligible orders to a transport provider; handle status updates, retries and labels with safeguards. | [Webhook and runtime tests](https://github.com/Yolol100/soocool-for-woocommerce#technical-review) · [Order-flow screenshots](https://andrewbaeten.nl/socool-for-woocommerce/) |
+| [ACF Page Text Manager](https://github.com/Yolol100/ACF-Text-Manager) | For WordPress editors and agencies: review page, ACF and SEO content in one place; validate bulk CSV/XLSX changes before applying them. | [Admin workflow and validation](https://github.com/Yolol100/ACF-Text-Manager#verification) · [UI screenshots](https://andrewbaeten.nl/acf-page-text-manager/) |
 | [Designchecker](https://github.com/Yolol100/Designchecker) | For QA and website teams: collect reproducible browser, visual, accessibility and performance checks before a release. | [TypeScript, Playwright and tests](https://github.com/Yolol100/Designchecker#quick-code-review-route) |
+| [Leadscanner](https://github.com/Yolol100/Leadscanner) | Controlled B2B lead workflow with evidence-bound contact verification and human-reviewed outreach drafts. | Scope and evidence checks are documented in the repository. |
+
+## Additional WordPress engineering
+
+| Project | Who it helps / problem solved | Review the implementation |
+| --- | --- | --- |
+| [WordPress Block Theme Starter](https://github.com/Yolol100/theme) | For agency developers: start new sites with native Gutenberg templates without making a page builder a core dependency. | [Architecture and QA](https://github.com/Yolol100/theme#what-to-review) |
 | [UltraCache Pro](https://github.com/Yolol100/Ultracache-pro) | For WordPress and WooCommerce teams: optimize caching and delivery while protecting checkout, account and other dynamic flows. | [Compatibility and runtime checks](https://github.com/Yolol100/Ultracache-pro#verification) |
 
 ## AI & automation engineering
 
 | Project | Engineering focus | Status |
 | --- | --- | --- |
-| [WordPress Connector](https://github.com/Yolol100/wordpressconnector) | Capability-gated WordPress automation through REST/MCP, authenticated operations, replay protection and readback. | Active supporting project; releases and deployment status are documented separately. |
 | [GitHub Orchestrator](https://github.com/Yolol100/Orchestrator) | Python and GitHub Actions coordination across specialist repositories; immutable requests, scoped GitHub App tokens and dependency receipts. | Controlled automation transport; not autonomous deployment. |
 | [Hostinger Deploy Bridge](https://github.com/Yolol100/HostingerDeployBridge) | Staging-only release tooling with change plans, backups, SHA-256 verification and rollback. | Original Python bridge and separately scoped Manager Plus candidate. |
 | [MarketingEngine](https://github.com/Yolol100/MarketingEngine) | MCP gateway integrating licensed upstream Google marketing tools with explicit read-tool allowlists. | Local development; live provider access requires separate authorization and acceptance. |
