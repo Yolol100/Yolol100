@@ -100,13 +100,30 @@ async function main() {
         if (observation?.headline || observation?.hasChallenge) break;
       }
       const actualPins = observation?.pins || [];
-      const good = Boolean(observation && !observation.hasChallenge && observation.url === `https://github.com/${cfg.owner}` &&
-        observation.innerWidth === width && observation.documentWidth <= width &&
-        observation.headline === `Andrew Baeten` && observation.bioVisible &&
-        actualPins.length === 6 && actualPins.every(Boolean) &&
-        expectedPins.every(name => actualPins.includes(name)));
-      checks.push({ viewport: label, status: good ? 'PASS' : 'FAIL', observation });
+      // Keep every existing acceptance predicate; publish the failing
+      // dimensions so a pin mismatch never looks like a responsive defect.
+      const conditions = {
+        observed: Boolean(observation),
+        noChallenge: Boolean(observation && !observation.hasChallenge),
+        exactUrl: observation?.url === `https://github.com/${cfg.owner}`,
+        viewportWidth: observation?.innerWidth === width,
+        noOverflow: observation?.documentWidth <= width,
+        exactHeadline: Boolean(observation && observation.headline === `Andrew Baeten`),
+        bioVisible: Boolean(observation?.bioVisible),
+        sixValidPins: actualPins.length === 6 && actualPins.every(Boolean),
+        expectedPinsPresent: expectedPins.every(name => actualPins.includes(name)),
+      };
+      const good = Object.values(conditions).every(Boolean);
+      const pinDiff = {
+        expected: expectedPins,
+        actual: actualPins,
+        missing: expectedPins.filter(name => !actualPins.includes(name)),
+        unexpected: actualPins.filter(name => !expectedPins.includes(name)),
+      };
+      const failedConditions = Object.keys(conditions).filter(key => !conditions[key]);
+      checks.push({ viewport: label, status: good ? 'PASS' : 'FAIL', observation, failedConditions, pinDiff });
       console.log(`${label}: ${good ? 'PASS' : 'FAIL'} width=${observation?.innerWidth} scroll=${observation?.documentWidth} pins=${actualPins.length} bio=${observation?.bioVisible}`);
+      console.log(JSON.stringify({ viewport: label, failedConditions, pinDiff }));
     }
   } finally {
     socket.close();
