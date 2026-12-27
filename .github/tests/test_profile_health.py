@@ -78,6 +78,43 @@ class ProfileHealthTests(unittest.TestCase):
         self.assertEqual(opener.return_value.open.call_count, 1)
         sleep.assert_not_called()
 
+    @patch("profile_health.time.sleep")
+    @patch("profile_health.build_opener")
+    def test_linkedin_999_is_blocked_without_retry(self, opener, sleep):
+        url = "https://www.linkedin.com/in/example/"
+        opener.return_value.open.side_effect = HTTPError(url, 999, "provider refusal", {}, None)
+        result = fetch_status(url, {"www.linkedin.com"})
+        self.assertEqual(result, {"status": "BLOCKED", "reason": "HTTP_999_PROVIDER_REFUSAL"})
+        self.assertEqual(opener.return_value.open.call_count, 1)
+        sleep.assert_not_called()
+
+    @patch("profile_health.time.sleep")
+    @patch("profile_health.build_opener")
+    def test_999_elsewhere_remains_fail(self, opener, sleep):
+        url = "https://github.com/example"
+        opener.return_value.open.side_effect = HTTPError(url, 999, "unexpected response", {}, None)
+        self.assertEqual(fetch_status(url, {"github.com"}), {"status": "FAIL", "reason": "HTTP_999"})
+        self.assertEqual(opener.return_value.open.call_count, 1)
+        sleep.assert_not_called()
+
+    @patch("profile_health.time.sleep")
+    @patch("profile_health.build_opener")
+    def test_linkedin_redirect_to_other_host_999_remains_fail(self, opener, sleep):
+        url = "https://www.linkedin.com/in/example/"
+        opener.return_value.open.side_effect = HTTPError("https://github.com/example", 999, "unexpected response", {}, None)
+        self.assertEqual(fetch_status(url, {"www.linkedin.com", "github.com"}), {"status": "FAIL", "reason": "HTTP_999"})
+        self.assertEqual(opener.return_value.open.call_count, 1)
+        sleep.assert_not_called()
+
+    @patch("profile_health.check_bio")
+    @patch("profile_health.fetch_status")
+    def test_provider_999_still_prevents_pass(self, fake_http, fake_bio):
+        fake_http.return_value = {"status": "BLOCKED", "reason": "HTTP_999_PROVIDER_REFUSAL"}
+        fake_bio.return_value = {"status": "PASS"}
+        result = run("# Title\n[Link](https://www.linkedin.com/in/example/)", CONFIG)
+        self.assertEqual(result["overall"], "BLOCKED")
+        self.assertEqual(result["checks"]["external_links"]["issues"][0]["reason"], "HTTP_999_PROVIDER_REFUSAL")
+
     @patch("profile_health.check_bio")
     @patch("profile_health.fetch_status")
     def test_blocked_link_prevents_pass_without_false_broken_link(self, fake_http, fake_bio):

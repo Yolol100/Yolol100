@@ -94,6 +94,12 @@ def fetch_status(url: str, allowed_hosts: set[str], timeout: float = TIMEOUT_SEC
                 # or switch methods in a way that increases requests to that host.
                 if exc.code == 429:
                     return {"status": "BLOCKED", "reason": "HTTP_429_RATE_LIMIT"}
+                # LinkedIn can refuse automated probes with HTTP 999. This is
+                # unavailable evidence, not proof that the link is broken.
+                if (exc.code == 999
+                        and urlsplit(clean_url).hostname in ("linkedin.com", "www.linkedin.com")
+                        and urlsplit(exc.geturl()).hostname in ("linkedin.com", "www.linkedin.com")):
+                    return {"status": "BLOCKED", "reason": "HTTP_999_PROVIDER_REFUSAL"}
                 if exc.code in (500, 502, 503, 504) and attempt == 0:
                     time.sleep(1)
                     continue
